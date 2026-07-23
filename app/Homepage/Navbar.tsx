@@ -2,11 +2,11 @@
 import React, { useState, useEffect } from 'react'
 
 const navLinks = [
-  { label: 'About',     href: '#about' },
-  { label: 'Skills',    href: '#skills' },
-  { label: 'Projects',  href: '#projects' },
+  { label: 'About', href: '#about' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Projects', href: '#projects' },
   { label: 'Education', href: '#education' },
-  { label: 'Contact',   href: '#contact' },
+  { label: 'Contact', href: '#contact' },
 ]
 
 export default function Navbar() {
@@ -50,7 +50,7 @@ export default function Navbar() {
 
       {/* Desktop links */}
       <nav style={{ display: 'flex', gap: '2.2rem', alignItems: 'center' }}
-           className="hide-mobile">
+        className="hide-mobile">
         {navLinks.map((l) => (
           <a key={l.href} href={l.href} style={{
             color: 'var(--muted)',
@@ -60,8 +60,8 @@ export default function Navbar() {
             transition: 'color 0.2s',
             letterSpacing: '0.02em',
           }}
-          onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--gold-light)')}
-          onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--muted)')}>
+            onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--gold-light)')}
+            onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--muted)')}>
             {l.label}
           </a>
         ))}
@@ -77,7 +77,7 @@ export default function Navbar() {
         style={{ background: 'none', border: 'none', cursor: 'pointer', display: 'none', flexDirection: 'column', gap: '5px', padding: '4px' }}
         aria-label="Toggle menu"
       >
-        {[0,1,2].map((i) => (
+        {[0, 1, 2].map((i) => (
           <span key={i} style={{ display: 'block', width: '22px', height: '2px', background: 'var(--gold)', borderRadius: '2px' }} />
         ))}
       </button>
@@ -98,7 +98,7 @@ export default function Navbar() {
         }}>
           {navLinks.map((l) => (
             <a key={l.href} href={l.href} onClick={() => setMenuOpen(false)}
-               style={{ color: 'var(--muted)', textDecoration: 'none', fontSize: '1rem', fontWeight: 500 }}>
+              style={{ color: 'var(--muted)', textDecoration: 'none', fontSize: '1rem', fontWeight: 500 }}>
               {l.label}
             </a>
           ))}

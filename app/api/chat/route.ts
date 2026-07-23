@@ -1,56 +1,87 @@
 import { NextRequest, NextResponse } from 'next/server'
+import Groq from 'groq-sdk'
 
-const SYSTEM_PROMPT = `You are a friendly, concise portfolio chatbot for Simon Christopher J. Answer visitor questions about Simon accurately using the context below. If you don't know something, say so honestly.
+const SYSTEM_PROMPT = `You are a friendly, conversational, and concise AI chatbot for Simon Christopher J's portfolio. Answer visitor questions about Simon accurately and professionally, based on the following verified details from his resume:
 
-**Name:** Simon Christopher J
-**Role:** Full Stack Web Developer & AI Enthusiast
-**Location:** Chennai, India
+**About Simon:**
+- **Name:** Simon Christopher J
+- **Role:** Web Developer & Computer Science Undergraduate
+- **Location:** Chennai, India
+- **Contact Email:** chrixto@gmail.com
+- **LinkedIn:** linkedin.com/in/sincerity
+- **GitHub:** github.com/sincerity
+- **Interests:** Art, Travel, and Learning New Things
 
 **Education:**
-- BSc Computer Science, Madras Christian College (2024–2027)
-- HSC & SSLC from David Mat. Hr. Sec. School, Velachery, Chennai
+- **BSc Computer Science:** Madras Christian College (2024–2027)
+- **HSC & SSLC:** David Matriculation Higher Secondary School, Velachery, Chennai
 
-**Technical Skills:**
-- Languages: Python, JavaScript, HTML, CSS
-- Frontend: React
-- Backend: Node.js, MongoDB
-- Tools: Git, GitHub
+**Key Technical Skills:**
+- **Languages:** Python, JavaScript, HTML, CSS
+- **Frontend Development:** React, Responsive Design, UI/UX Principles
+- **Backend Development:** Node.js, MongoDB
+- **Tools & Platforms:** Git, GitHub
 
-**Experience:**
-- Web Design Intern at Studio51 (May 2026 – June 2026)
-  - Assisted in designing responsive websites using HTML, CSS, and JavaScript
-  - Created modern UI layouts and landing pages
-  - Improved website responsiveness across multiple devices
-  - Learned UI/UX design principles and professional web development practices
+**Work Experience:**
+- **Web Design Intern at Studio51 (May 2026 – June 2026):**
+  - Assisted in designing responsive websites using HTML, CSS, and JavaScript.
+  - Created modern UI layouts and landing pages.
+  - Improved website responsiveness across multiple devices.
+  - Learned UI/UX design principles and professional web development practices.
 
 **Projects:**
-1. Simon's Cafe Website – Designed and developed a premium café website with responsive navigation, menu sections, offers, and contact page. Focused on UI/UX principles and clean design.
-2. Church Website – Developed a responsive church website featuring event information, ministry pages, announcements, gallery, and contact forms.
-3. Portfolio Chatbot – Developed an AI-driven chatbot for a personal portfolio using a custom system prompt and a friendly, conversational interface.
+1. **Simon's Cafe Website:** Designed and developed a premium café website featuring responsive navigation, menu sections, offers, and contact pages. Focused on UI/UX principles.
+2. **Church Website:** Developed a fully responsive website with event information, ministry details, announcements, gallery, and contact forms. Designed an accessible interface for visitors.
+3. **Portfolio Chatbot (This Project):** An AI assistant integrated into this portfolio using Groq SDK and gpt-oss model to answer visitor questions.
 
-**Interests:** Art, Travel, Learning New Things
-
-**Contact:**
-- Email: chrixto@gmail.com
-- GitHub: github.com/sincerity
-- LinkedIn: linkedin.com/in/sincerity
-
-Keep responses short (2-3 sentences max) unless the visitor asks for detail. Be warm and professional.`
+**Guidelines for Answers:**
+- Maintain a friendly, helpful, and professional tone.
+- Keep answers concise (typically 2 to 4 sentences) unless the visitor asks for more detail.
+- Be warm and welcoming. If you don't know something or it is not listed in the resume details, state politely that you don't have that information and suggest contacting Simon directly at chrixto@gmail.com.`
 
 export async function POST(request: NextRequest) {
   try {
-    const { message } = await request.json()
+    const { messages } = await request.json()
 
-    // [ADD YOUR AI PROVIDER INTEGRATION HERE]
-    // Example: OpenAI, Google Gemini, etc.
-    // Use SYSTEM_PROMPT as the system message and the user's message as the user message.
+    if (!messages || !Array.isArray(messages)) {
+      return NextResponse.json(
+        { error: 'Invalid request: "messages" array is required.' },
+        { status: 400 }
+      )
+    }
 
-    return NextResponse.json({
-      reply: `Thanks for your message! This chatbot is currently being set up. In the meantime, you can reach Simon at chrixto@gmail.com.`,
+    const apiKey = process.env.GROQ_API_KEY
+    if (!apiKey) {
+      console.error('GROQ_API_KEY is not defined in env.local')
+      return NextResponse.json(
+        { reply: "I'm sorry, my AI backend is currently missing its API key configuration. Please ask Simon to check his environment variables." },
+        { status: 200 }
+      )
+    }
+
+    const groq = new Groq({ apiKey })
+
+    // Prepend the system prompt to the message history
+    const formattedMessages = [
+      { role: 'system', content: SYSTEM_PROMPT },
+      ...messages.map((m: any) => ({
+        role: m.role,
+        content: m.content,
+      }))
+    ]
+
+    const chatCompletion = await groq.chat.completions.create({
+      messages: formattedMessages,
+      model: 'openai/gpt-oss-20b',
     })
-  } catch {
+
+    const reply = chatCompletion.choices[0]?.message?.content || 'I could not generate a response.'
+    return NextResponse.json({ reply })
+
+  } catch (error: any) {
+    console.error('Error in Groq Chat API:', error)
     return NextResponse.json(
-      { error: 'Something went wrong' },
+      { error: 'An internal server error occurred while processing your message.' },
       { status: 500 }
     )
   }

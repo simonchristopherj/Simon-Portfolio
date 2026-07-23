@@ -7,7 +7,7 @@ const projects = [
     description:
       'Designed and developed a premium café website with responsive navigation, menu sections, offers, and a contact page. Focused on UI/UX principles and clean, modern design.',
     tech: ['HTML', 'CSS', 'JavaScript'],
-    link: '#', 
+    link: '#',
     emoji: '☕',
     accent: 'var(--cyan)',
     glow: 'rgba(34, 211, 238, 0.15)',
@@ -154,7 +154,7 @@ export default function Projects() {
                   fontWeight: 600,
                   marginTop: '0.5rem',
                 }}>
-                  View Project 
+                  View Project
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ marginLeft: '2px' }}>
                     <line x1="5" y1="12" x2="19" y2="12"></line>
                     <polyline points="12 5 19 12 12 19"></polyline>

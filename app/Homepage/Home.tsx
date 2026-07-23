@@ -118,9 +118,9 @@ export default function Home() {
             { label: 'Email', href: 'mailto:chrixto@gmail.com' },
           ].map((s) => (
             <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer"
-               style={{ color: 'var(--muted)', fontSize: '0.85rem', textDecoration: 'none', fontWeight: 600, letterSpacing: '0.06em', transition: 'color 0.3s ease' }}
-               onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--cyan)')}
-               onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--muted)')}>
+              style={{ color: 'var(--muted)', fontSize: '0.85rem', textDecoration: 'none', fontWeight: 600, letterSpacing: '0.06em', transition: 'color 0.3s ease' }}
+              onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--cyan)')}
+              onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--muted)')}>
               {s.label}
             </a>
           ))}

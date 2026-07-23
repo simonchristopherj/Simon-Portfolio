@@ -92,8 +92,8 @@ export default function Qualification() {
 
                 <div
                   className="glass-card"
-                  style={{ 
-                    padding: '1.5rem 1.8rem', 
+                  style={{
+                    padding: '1.5rem 1.8rem',
                     flex: 1,
                     transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
                   }}

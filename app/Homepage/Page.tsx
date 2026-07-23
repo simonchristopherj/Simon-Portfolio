@@ -6,7 +6,6 @@ import Skill from './skill'
 import Projects from './Projects'
 import Qualification from './Qualification'
 import Contact from './Contact'
-import Chatbot from './Chatbot'
 import Footer from './Footer'
 
 export default function page() {
@@ -22,7 +21,6 @@ export default function page() {
         <Contact />
       </main>
       <Footer />
-      <Chatbot />
     </div>
   )
 }

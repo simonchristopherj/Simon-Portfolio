@@ -4,7 +4,7 @@ import Homepage from "./Homepage/Page";
 export default function Home() {
   return (
     <>
-    <Homepage/>
+      <Homepage />
     </>
 
   );

@@ -92,8 +92,8 @@ export default function Skill() {
                   padding: '2rem',
                   animationDelay: `${gi * 0.1}s`,
                   borderColor: isCardHovered ? config.color : 'var(--border)',
-                  boxShadow: isCardHovered 
-                    ? `0 20px 40px rgba(0, 0, 0, 0.65), 0 0 30px ${config.glow}` 
+                  boxShadow: isCardHovered
+                    ? `0 20px 40px rgba(0, 0, 0, 0.65), 0 0 30px ${config.glow}`
                     : 'none',
                   transform: isCardHovered ? 'translateY(-8px)' : 'translateY(0)',
                   transition: 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
